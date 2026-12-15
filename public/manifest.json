@@ -1,0 +1,18 @@
+{
+  "name": "BXN - Balls X Nations",
+  "short_name": "BXN",
+  "description": "Simulador geopolítico 2D minimalista com 197 países, economia, política e multiplayer.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230b1220'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%231e293b' stroke='%2338bdf8' stroke-width='20'/%3E%3Ccircle cx='210' cy='230' r='22' fill='%23ffffff'/%3E%3Ccircle cx='302' cy='230' r='22' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
