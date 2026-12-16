@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>BXN - Balls X Nations V1</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <canvas id="world-canvas"></canvas>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="badge">BXN V1</span>
+      <span id="country-count">197 Nações</span>
+      <span id="player-nation-badge" class="player-tag hidden"></span>
+    </div>
+
+    <div class="time-controls">
+      <span id="game-date">01/01/2026</span>
+      <button data-speed="0" class="speed-btn" title="Pausar">⏸</button>
+      <button data-speed="1" class="speed-btn active" title="1s = 1 dia">1x</button>
+      <button data-speed="2" class="speed-btn" title="2x">2x</button>
+      <button data-speed="4" class="speed-btn" title="4x">4x</button>
+    </div>
+
+    <div class="top-actions">
+      <button id="toggle-balls-btn" class="pill-btn">Modo: Territórios</button>
+      <button id="settings-btn" class="pill-btn">⚙ Configurações</button>
+      <button id="install-pwa-btn" class="pill-btn accent hidden">📲 Instalar App</button>
+    </div>
+  </header>
+
+  <div id="event-toast" class="toast hidden"></div>
+
+  <aside id="country-panel" class="country-panel hidden">
+    <div class="panel-header">
+      <div id="country-flag" class="flag-box"></div>
+      <div>
+        <h2 id="country-name">País</h2>
+        <small id="country-gov">Governo • Ideologia</small>
+      </div>
+      <button id="close-panel-btn" class="close-btn">✕</button>
+    </div>
+
+    <div class="panel-actions">
+      <button id="claim-country-btn" class="accent small-btn">Assumir Governo</button>
+    </div>
+
+    <div class="tabs">
+      <button data-tab="overview" class="tab-btn active">Indicadores</button>
+      <button data-tab="economy" class="tab-btn">Economia</button>
+      <button data-tab="research" class="tab-btn">Pesquisa</button>
+    </div>
+
+    <!-- Aba 1: Indicadores -->
+    <div id="tab-overview" class="tab-content">
+      <div class="indicators-grid">
+        <div class="ind-item"><span>PIB</span><strong id="ind-gdp">-</strong></div>
+        <div class="ind-item"><span>Renda per capita</span><strong id="ind-gdppc">-</strong></div>
+        <div class="ind-item"><span>Crescimento</span><strong id="ind-growth">-</strong></div>
+        <div class="ind-item"><span>Liberdade política</span><strong id="ind-freedom">-</strong></div>
+        <div class="ind-item"><span>Capacidade militar</span><strong id="ind-military">-</strong></div>
+        <div class="ind-item"><span>População</span><strong id="ind-pop">-</strong></div>
+        <div class="ind-item full"><span>Estabilidade</span><strong id="ind-stability">-</strong></div>
+      </div>
+    </div>
+
+    <!-- Aba 2: Economia -->
+    <div id="tab-economy" class="tab-content hidden">
+      <div class="eco-summary">
+        <div><span>Tesouro</span><strong id="eco-treasury">-</strong></div>
+        <div><span>Desenv. Social</span><strong id="eco-social">-</strong></div>
+        <div><span>Cap. Produtiva</span><strong id="eco-prod">-</strong></div>
+        <div><span>Efic. Admin.</span><strong id="eco-admin">-</strong></div>
+      </div>
+
+      <label class="field">
+        Modelo Econômico
+        <select id="eco-model-select"></select>
+      </label>
+
+      <label class="field">
+        Modelo Social
+        <select id="soc-model-select"></select>
+      </label>
+
+      <div class="sliders-box">
+        <label class="slider-row">
+          <span>Infraestrutura (<b id="inv-inf-val">25</b>)</span>
+          <input id="inv-inf" type="range" min="0" max="100" value="25" />
+        </label>
+        <label class="slider-row">
+          <span>Social (<b id="inv-soc-val">25</b>)</span>
+          <input id="inv-soc" type="range" min="0" max="100" value="25" />
+        </label>
+        <label class="slider-row">
+          <span>Indústria (<b id="inv-ind-val">25</b>)</span>
+          <input id="inv-ind" type="range" min="0" max="100" value="25" />
+        </label>
+        <label class="slider-row">
+          <span>Defesa (<b id="inv-def-val">25</b>)</span>
+          <input id="inv-def" type="range" min="0" max="100" value="25" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Aba 3: Pesquisa -->
+    <div id="tab-research" class="tab-content hidden">
+      <div id="active-research-box" class="active-research">Nenhuma pesquisa ativa</div>
+      <div id="tech-list" class="tech-list"></div>
+    </div>
+  </aside>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Configurações do BXN</h3>
+        <button id="close-settings-btn" class="close-btn">✕</button>
+      </div>
+      <label>Volume: <input id="cfg-volume" type="range" min="0" max="100" value="80" /></label>
+      <label>Sensibilidade do mapa: <input id="cfg-sens" type="range" min="0.5" max="2.5" step="0.1" value="1" /></label>
+      <label>Escala da interface: <input id="cfg-ui" type="range" min="0.85" max="1.25" step="0.05" value="1" /></label>
+      <label class="checkbox-row">
+        <input id="cfg-balls" type="checkbox" /> Ativar modo Countryballs
+      </label>
+    </div>
+  </div>
+
+  <div class="zoom-controls">
+    <button id="zoom-in-btn">+</button>
+    <button id="zoom-out-btn">−</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
